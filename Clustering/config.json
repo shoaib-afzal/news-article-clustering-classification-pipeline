@@ -1,0 +1,117 @@
+{
+  "processed_csv": "Processed_Data/processed_data.csv",
+  "clean_csv": "Clean_Data/clean_data.csv",
+  "category_assignment": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "batch_size": 128,
+    "first_sentences": 3,
+    "other_label": "Other",
+    "thresholds": [
+      0.0,
+      0.05,
+      0.08,
+      0.1,
+      0.12,
+      0.15,
+      0.2
+    ],
+    "chosen_threshold": 0.1,
+    "embedding_cache_npz": "/tmp/kilo/news_category_embeddings.npz",
+    "evaluation_sample_path": "Cluster_Data/evaluation_sample_100.csv",
+    "evaluation_sample_size": 100,
+    "category_descriptions": {
+      "Sports": [
+        "Football and soccer: clubs, matches, goals, transfers, managers, Premier League and Champions League.",
+        "American football and basketball: NFL, college football, quarterbacks, coaches, playoffs, NBA games.",
+        "Ice hockey: NHL games, teams, goalies, scoring and trades.",
+        "Other sport: cricket, tennis, golf, rugby, boxing, motor racing, athletes and championships."
+      ],
+      "Politics": [
+        "US politics: President Trump, the White House, Congress, Senate, Democrats and Republicans.",
+        "UK politics: Labour, Conservatives, Reform, the prime minister, ministers, Parliament and Brexit.",
+        "Elections and government policy: candidates, campaigns, voting, taxes, laws and political parties."
+      ],
+      "World Conflicts & Diplomacy": [
+        "War between countries: Russia and Ukraine, military strikes, troops, missiles and drones.",
+        "Middle East conflict: Israel, Gaza, Hamas, Iran, hostages and ceasefire.",
+        "International diplomacy: peace talks, sanctions, nuclear negotiations, summits and relations between nations."
+      ],
+      "Business & Money": [
+        "Financial markets: stocks, shares, investors, earnings, banks and interest rates.",
+        "Companies and the economy: business deals, acquisitions, jobs, trade, inflation and industry.",
+        "Personal money: household bills, mortgages, rent, house prices, pensions, benefits and savings."
+      ],
+      "Entertainment, Culture & Royals": [
+        "Film and television: movies, actors, TV shows, streaming and reality shows.",
+        "Music, theatre, books and art: singers, albums, concerts, plays, authors and exhibitions.",
+        "Celebrities: stars, their relationships, interviews, appearances and personal lives.",
+        "Royal family: the King, princes, princesses and the monarchy."
+      ],
+      "Lifestyle & Consumer": [
+        "Product reviews: testing gadgets, speakers, appliances and other things to buy.",
+        "Shopping deals: discounts, promo codes, sales, gift guides and best buys.",
+        "Food and home: recipes, restaurants, cooking, cleaning, gardening and interiors.",
+        "Family and personal life: parenting, relationships, pets, travel, fashion, beauty and real-life stories."
+      ],
+      "Crime & Courts": [
+        "Police and crime: arrest, murder, shooting, stabbing, assault, theft and suspects.",
+        "Courts and justice: trial, judge, jury, charges, sentencing, lawsuits and convictions."
+      ],
+      "Health & Medicine": [
+        "Healthcare: hospitals, doctors, patients, NHS, illness, treatment and mental health.",
+        "Medical research: clinical study, disease, genes, cells, proteins, patients and therapy results.",
+        "Public health: virus outbreaks, vaccines, diet, obesity, diabetes and cancer."
+      ],
+      "AI & Technology": [
+        "Artificial intelligence: AI models, chatbots, OpenAI and automation.",
+        "Technology industry: software, apps, social media platforms, chips, cybersecurity and tech companies.",
+        "Science and engineering technology: robots, space, computing, algorithms and datasets."
+      ],
+      "Weather & Incidents": [
+        "Weather: forecast, storm, snow, rain, flood, heatwave and weather warnings.",
+        "Accidents and disasters: crash, fire, explosion, collapse, rescue and emergency services.",
+        "Public service disruption: road closures, train delays, power cuts, water supply and strikes."
+      ]
+    }
+  },
+  "cluster_csv": "Cluster_Data/cluster_data.csv",
+  "summary_json": "Cluster_Data/summary.json",
+  "seed": 42,
+  "k_range": [
+    8,
+    12,
+    16,
+    20,
+    24,
+    28,
+    32
+  ],
+  "final_k": 10,
+  "final_algorithm": "kmeans",
+  "kmeans_n_init": 4,
+  "max_features_for_eval": 8000,
+  "min_cluster_size_for_k_selection": 250,
+  "max_cluster_share_for_k_selection": 0.3,
+  "hdbscan": {
+    "min_cluster_size": 150,
+    "min_samples": 20,
+    "pca_dims_for_hdbscan": 16,
+    "sample_for_hdbscan": 12000
+  },
+  "tfidf_max_features": 4000,
+  "noise_removal": {
+    "enabled": true,
+    "keep_distance_percentile": 90,
+    "min_margin_ratio": 1.01,
+    "criterion": "Event-noise flagging: an article is NOT event-core if it fails EITHER test: (a) distance to its assigned K-Means event centroid is above the 90th percentile distance within its cluster, or (b) margin ratio (second-nearest / nearest centroid distance) below 1.01. Flagged rows are kept with is_event_core=false and still receive a direct category or Other."
+  },
+  "label_samples_per_cluster": 5,
+  "label_top_terms": 10,
+  "llm_labeling": {
+    "enabled": true,
+    "env_prefix": "CUSTOM_LLM",
+    "timeout_seconds": 30,
+    "retries": 2
+  },
+  "label_overrides": {}
+}

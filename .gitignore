@@ -1,0 +1,40 @@
+# Secrets / credentials
+.env
+*.env
+!.env.example
+*.key
+secrets.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local editor/temp files:
+*.tmp
+*.swp
+Project.zip
+
+# Original datasets are NOT committed (samples only, see samples/README.md).
+# Regenerate samples locally with: python3 scripts/make_samples.py
+Scraper_Data/scrapped_data.csv
+Clean_Data/clean_data.csv
+Processed_Data/processed_data.csv
+Processed_Data/processed_data_backup.csv
+Cluster_Data/cluster_data.csv
+Train-Test_Data/train.csv
+Train-Test_Data/val.csv
+Train-Test_Data/test.csv
+
+# Model checkpoints are large (>100MB GitHub limit) and are not committed;
+# the small training logs/reports in Model_Result/ are kept.
+*.pt
+Model_Result/checkpoint/

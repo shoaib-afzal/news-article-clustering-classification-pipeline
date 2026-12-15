@@ -1,0 +1,10 @@
+{
+  "input_csv": "Scraper_Data/scrapped_data.csv",
+  "output_csv": "Clean_Data/clean_data.csv",
+  "summary_json": "Clean_Data/summary.json",
+  "min_title_chars": 10,
+  "min_content_chars": 100,
+  "min_content_words": 15,
+  "boilerplate_min_sentence_freq": 20,
+  "seed": 42
+}

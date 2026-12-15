@@ -1,0 +1,55 @@
+================================================================================
+Model training (Stage 8) - DistilBERT fine-tuning
+config: {
+  "base_model": "distilbert-base-uncased",
+  "num_attention_heads_note": "distilbert-base-uncased: 6 layers, 768 hidden, 12 heads",
+  "max_length": 64,
+  "batch_size": 32,
+  "learning_rate": 0.00015,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.1,
+  "epochs_max": 3,
+  "early_stopping_patience_epochs": 1,
+  "seed": 42,
+  "optimizer": "AdamW",
+  "schedule": "linear decay with warmup",
+  "input_format": "tokenizer(title, summary) pair encoding, dynamic padding, truncation to max_length",
+  "output": "predicted label, predicted label id, confidence (max softmax probability)"
+}
+labels (10): {"AI & Technology": 0, "Business & Money": 1, "Crime & Courts": 2, "Entertainment, Culture & Royals": 3, "Health & Medicine": 4, "Lifestyle & Consumer": 5, "Politics": 6, "Sports": 7, "Weather & Incidents": 8, "World Conflicts & Diplomacy": 9}
+train rows=21777 val rows=4666 steps/epoch=681 total_steps=2043
+train_csv=<project-root>/Train-Test_Data/train.csv val_csv=<project-root>/Train-Test_Data/val.csv
+================================================================================
+epoch 1 step 100/681 loss=1.8491 train_acc=0.4263 lr=7.35e-05 elapsed=467s
+epoch 1 step 200/681 loss=1.4755 train_acc=0.5455 lr=1.47e-04 elapsed=933s
+epoch 1 step 300/681 loss=1.3477 train_acc=0.5851 lr=1.42e-04 elapsed=1400s
+epoch 1 step 400/681 loss=1.2655 train_acc=0.6103 lr=1.34e-04 elapsed=1867s
+epoch 1 step 500/681 loss=1.2142 train_acc=0.6262 lr=1.26e-04 elapsed=2329s
+epoch 1 step 600/681 loss=1.1684 train_acc=0.6401 lr=1.18e-04 elapsed=2799s
+epoch 1 step 681/681 loss=1.1474 train_acc=0.6463 lr=1.11e-04 elapsed=3180s
+EPOCH 1 DONE train_loss=1.1474 train_acc=0.6463 val_acc=0.6987 val_macroF1=0.6966 (3374.7s)
+saved checkpoint <project-root>/Model_Result/checkpoint/ckpkt_001.pt
+new best val_macroF1=0.6966 -> saved <project-root>/Model_Result/best_model.pt
+epoch 2 step 100/681 loss=0.6068 train_acc=0.8166 lr=1.03e-04 elapsed=467s
+epoch 2 step 200/681 loss=0.5989 train_acc=0.8184 lr=9.48e-05 elapsed=934s
+epoch 2 step 300/681 loss=0.6001 train_acc=0.8176 lr=8.66e-05 elapsed=1408s
+epoch 2 step 400/681 loss=0.5958 train_acc=0.8178 lr=7.85e-05 elapsed=1874s
+epoch 2 step 500/681 loss=0.5879 train_acc=0.8206 lr=7.03e-05 elapsed=2343s
+epoch 2 step 600/681 loss=0.5845 train_acc=0.8215 lr=6.22e-05 elapsed=2810s
+epoch 2 step 681/681 loss=0.5790 train_acc=0.8225 lr=5.55e-05 elapsed=3187s
+EPOCH 2 DONE train_loss=0.579 train_acc=0.8225 val_acc=0.7165 val_macroF1=0.7152 (3381.7s)
+saved checkpoint <project-root>/Model_Result/checkpoint/ckpkt_002.pt
+new best val_macroF1=0.7152 -> saved <project-root>/Model_Result/best_model.pt
+RESUME TRAINING from epoch 3 (best val_macroF1=0.7152)
+epoch 3 step 100/681 loss=0.3399 train_acc=0.8991 lr=4.74e-05 elapsed=469s
+epoch 3 step 200/681 loss=0.2647 train_acc=0.9223 lr=3.92e-05 elapsed=942s
+epoch 3 step 300/681 loss=0.2403 train_acc=0.9308 lr=3.11e-05 elapsed=1410s
+epoch 3 step 400/681 loss=0.2227 train_acc=0.9363 lr=2.29e-05 elapsed=1877s
+epoch 3 step 500/681 loss=0.2057 train_acc=0.9413 lr=1.48e-05 elapsed=2339s
+epoch 3 step 600/681 loss=0.1909 train_acc=0.9459 lr=6.61e-06 elapsed=2810s
+epoch 3 step 681/681 loss=0.1851 train_acc=0.9481 lr=0.00e+00 elapsed=3195s
+EPOCH 3 DONE train_loss=0.1851 train_acc=0.9481 val_acc=0.7197 val_macroF1=0.72 (3399.6s)
+saved checkpoint <project-root>/Model_Result/checkpoint/ckpkt_003.pt
+new best val_macroF1=0.7200 -> saved <project-root>/Model_Result/best_model.pt
+TRAINING COMPLETE best_val_macro_f1=0.7200 epochs=3
+history=[{"epoch": 1, "train_loss": 1.1474, "train_accuracy": 0.6463, "val_accuracy": 0.6987, "val_macro_precision": 0.7005, "val_macro_recall": 0.6987, "val_macro_f1": 0.6966, "epoch_seconds": 3374.7}, {"epoch": 2, "train_loss": 0.579, "train_accuracy": 0.8225, "val_accuracy": 0.7165, "val_macro_precision": 0.7206, "val_macro_recall": 0.7165, "val_macro_f1": 0.7152, "epoch_seconds": 3381.7}, {"epoch": 3, "train_loss": 0.1851, "train_accuracy": 0.9481, "val_accuracy": 0.7197, "val_macro_precision": 0.7215, "val_macro_recall": 0.7197, "val_macro_f1": 0.72, "epoch_seconds": 3399.6}]

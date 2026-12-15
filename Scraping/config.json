@@ -1,0 +1,28 @@
+{
+  "target_articles": 60000,
+  "output_csv": "Scraper_Data/scrapped_data.csv",
+  "summary_json": "Scraper_Data/summary.json",
+  "visuals_dir": "Scraper_Data/visuals",
+  "min_content_chars": 100,
+  "max_content_chars": 50000,
+  "publisher_collections": [
+    "us",
+    "uk",
+    "de",
+    "fr",
+    "ind",
+    "au",
+    "ca",
+    "jp",
+    "mx",
+    "cn",
+    "es",
+    "it",
+    "id",
+    "pl",
+    "za"
+  ],
+  "restrict_sources_to": "sitemap",
+  "max_articles_per_publisher": 5000,
+  "encoding": "utf-8"
+}

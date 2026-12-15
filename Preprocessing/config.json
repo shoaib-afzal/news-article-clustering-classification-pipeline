@@ -1,0 +1,59 @@
+{
+  "processed_csv": "Processed_Data/processed_data.csv",
+  "clean_csv": "Clean_Data/clean_data.csv",
+  "category_assignment": {
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "batch_size": 128,
+    "first_sentences": 3,
+    "other_label": "Other",
+    "thresholds": [0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4],
+    "chosen_threshold": 0.2,
+    "embedding_cache_npz": "/tmp/kilo/news_category_embeddings.npz",
+    "evaluation_sample_path": "Cluster_Data/evaluation_sample_100.csv",
+    "evaluation_sample_size": 100,
+    "category_descriptions": {
+      "Sports": "Sports news about football, soccer, NFL, NHL and ice hockey matches, players, teams, leagues, tournaments, scores and championships.",
+      "Politics": "Politics news about elections, governments, political parties, presidents, parliaments, campaigns, Trump, Brexit, public policy and voting.",
+      "World Conflicts & Diplomacy": "World conflicts and diplomacy news about wars, military attacks, ceasefires, hostages, nuclear talks, sanctions, peace negotiations and international relations.",
+      "Business & Money": "Business and money news about markets, stocks, finance, companies, earnings, the economy, housing costs, rent, bills and household expenses.",
+      "Entertainment, Culture & Royals": "Entertainment and culture news about films, movies, theatre, books, celebrities, television shows, music stars, royalty and the royal family.",
+      "Lifestyle & Consumer": "Lifestyle and consumer news about food, recipes, home and travel guides, family, parenting, children, product reviews, deals and everyday life advice.",
+      "Crime & Courts": "Crime and courts news about police, arrests, murder, trials, courts, criminals, investigations and legal cases.",
+      "Health & Medicine": "Health and medicine news about diseases, healthcare, hospitals, doctors, medical research, viruses, mental health and treatment.",
+      "AI & Technology": "Artificial intelligence and technology news about AI, software, technology companies, apps, computers, internet platforms and gadgets.",
+      "Weather & Incidents": "Weather and incidents news about storms, snow, heatwaves, weather forecasts, accidents, crashes, fires, disasters, public services and emergencies."
+    }
+  },
+  "cluster_csv": "Cluster_Data/cluster_data.csv",
+  "summary_json": "Cluster_Data/summary.json",
+  "seed": 42,
+  "k_range": [8, 12, 16, 20, 24, 28, 32],
+  "final_k": 20,
+  "final_algorithm": "kmeans",
+  "kmeans_n_init": 4,
+  "max_features_for_eval": 8000,
+  "min_cluster_size_for_k_selection": 250,
+  "max_cluster_share_for_k_selection": 0.3,
+  "hdbscan": {
+    "min_cluster_size": 150,
+    "min_samples": 20,
+    "pca_dims_for_hdbscan": 16,
+    "sample_for_hdbscan": 12000
+  },
+  "tfidf_max_features": 4000,
+  "noise_removal": {
+    "enabled": true,
+    "keep_distance_percentile": 90,
+    "min_margin_ratio": 1.01,
+    "criterion": "Event-noise flagging: an article is NOT event-core if it fails EITHER test: (a) distance to its assigned K-Means event centroid is above the 90th percentile distance within its cluster, or (b) margin ratio (second-nearest / nearest centroid distance) below 1.01. Flagged rows are kept with is_event_core=false and still receive a direct category or Other."
+  },
+  "label_samples_per_cluster": 5,
+  "label_top_terms": 10,
+  "llm_labeling": {
+    "enabled": true,
+    "env_prefix": "CUSTOM_LLM",
+    "timeout_seconds": 30,
+    "retries": 2
+  },
+  "label_overrides": {}
+}
